@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #F7F4ED;
+    --bg-secondary: #EDE5D8;
+    --bg-elevated: #FFFFFF;
+    --text-primary: #292B30;
+    --text-secondary: #545863;
+    --brand-blue: #244A87;
+    --brand-blue-hover: #1B396B;
+    --accent-terracotta: #B76549;
+    --accent-gold: #B69A68;
+    --border-subtle: rgba(36, 74, 135, 0.14);
+    --texture-opacity: 0.045;
+  }
+
+  .dark {
+    --bg-primary: #101B2B;
+    --bg-secondary: #162438;
+    --bg-elevated: #1A2B44;
+    --text-primary: #F7F4ED;
+    --text-secondary: #C8C2B6;
+    --brand-blue: #4D7BC7;
+    --brand-blue-hover: #638ED4;
+    --accent-terracotta: #CE7A5D;
+    --accent-gold: #C7AD7C;
+    --border-subtle: rgba(182, 154, 104, 0.2);
+    --texture-opacity: 0.055;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle Sohrai-inspired handmade-paper & organic motif texture */
+.sohrai-texture-bg {
+  position: relative;
+}
+
+.sohrai-texture-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--texture-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B76549' stroke-width='1.1'%3E%3Cpath d='M10 60 Q30 35 60 60 T110 60'/%3E%3Cpath d='M10 72 Q30 47 60 72 T110 72' stroke='%23244A87'/%3E%3Ccircle cx='30' cy='25' r='3'/%3E%3Ccircle cx='90' cy='95' r='3'/%3E%3Cpath d='M55 15 L60 25 L65 15'/%3E%3Cpath d='M55 105 L60 95 L65 105'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+.mudwall-texture-bg {
+  position: relative;
+}
+
+.mudwall-texture-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--texture-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B69A68' stroke-width='1'%3E%3Cpath d='M0 40 C20 20, 60 60, 80 40'/%3E%3Cpath d='M40 0 C20 20, 60 60, 40 80'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
